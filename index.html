@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Letter Day — Aman ♥ Sweetie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Hearts & Sakura Petals Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Dreamy Glow Orbs -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Top Floating Controls -->
+  <header class="top-bar">
+    <div class="top-pill brand-pill">
+      <svg class="icon-heart-sm" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <span id="topBadgeText">Happy Letter Day • Since 14 Oct</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="musicToggle" class="control-btn" aria-pressed="false" title="Toggle cute music box melody">
+        <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span id="musicLabel">Music Off</span>
+      </button>
+
+      <button type="button" id="customizeBtn" class="control-btn control-btn-accent" title="Personalize names & letter text">
+        <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Customize</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- STAGE 1: Sealed 3D Love Envelope -->
+  <section id="envelopeStage" class="envelope-stage" aria-label="Sealed love letter">
+    <div class="stage-kawaii-floats" aria-hidden="true">
+      <svg class="float-sparkle sp-1" viewBox="0 0 32 32">
+        <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" />
+      </svg>
+      <svg class="float-sparkle sp-2" viewBox="0 0 32 32">
+        <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" />
+      </svg>
+      <svg class="float-sparkle sp-3" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </div>
+
+    <div class="envelope-intro-pill">
+      <span id="envelopeSubtitle">Special Delivery • 14 October Love Story</span>
+    </div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope-shadow" aria-hidden="true"></div>
+
+      <button type="button" id="envelopeBox" class="envelope" aria-label="Tap to open your love letter">
+        <div class="envelope-back"></div>
+
+        <div class="letter-peek" aria-hidden="true">
+          <div class="peek-lines">
+            <span class="peek-heart">♥</span>
+            <div class="peek-line w-70"></div>
+            <div class="peek-line w-90"></div>
+            <div class="peek-line w-55"></div>
+          </div>
+        </div>
+
+        <div class="envelope-pocket">
+          <div class="pocket-left"></div>
+          <div class="pocket-right"></div>
+          <div class="pocket-bottom"></div>
+        </div>
+
+        <div class="envelope-front-art" aria-hidden="true">
+          <div class="postage-stamp">
+            <div class="stamp-inner">
+              <svg viewBox="0 0 24 24" class="stamp-heart">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span>14 OCT ♥</span>
+            </div>
+          </div>
+
+          <div class="postmark">
+            <span>AIR MAIL</span>
+            <span>♥ 100% ♥</span>
+          </div>
+
+          <div class="envelope-label">
+            <span class="label-to">To: <strong id="envelopeHerName">Sweetie</strong></span>
+            <span class="label-title" id="envelopeTitle">For My Sweetie — From Aman</span>
+          </div>
+        </div>
+
+        <div class="envelope-flap"></div>
+
+        <div class="wax-seal" id="waxSeal">
+          <div class="seal-ring"></div>
+          <svg class="seal-heart" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+      </button>
+    </div>
+
+    <p class="envelope-prompt" id="envelopePrompt">
+      <span class="prompt-dot"></span>
+      <span id="envelopePromptText">Tap the wax seal to open, Sweetie</span>
+    </p>
+  </section>
+
+  <!-- STAGE 2: Opened Romantic Letter Experience -->
+  <main id="letterStage" class="letter-stage hidden" aria-hidden="true">
+    <!-- Hero Illustration & Greeting -->
+    <section class="hero-card reveal-item">
+      <div class="kawaii-mascot-wrap" aria-hidden="true">
+        <svg class="kawaii-bunnies" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bunnyPink" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFE6F0" />
+              <stop offset="100%" stop-color="#FFC2DA" />
+            </linearGradient>
+            <linearGradient id="bunnyCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF9" />
+              <stop offset="100%" stop-color="#FFEFF5" />
+            </linearGradient>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF7AA8" />
+              <stop offset="100%" stop-color="#E63974" />
+            </linearGradient>
+          </defs>
+
+          <g class="svg-float-hearts">
+            <path d="M130 28 C126 22 117 24 117 31 C117 38 130 45 130 45 C130 45 143 38 143 31 C143 24 134 22 130 28 Z" fill="url(#heartGrad)" />
+            <path d="M52 34 C50 31 45 32 45 36 C45 40 52 43 52 43 C52 43 59 40 59 36 C59 32 54 31 52 34 Z" fill="#FF9AC0" />
+            <path d="M208 34 C206 31 201 32 201 36 C201 40 208 43 208 43 C208 43 215 40 215 36 C215 32 210 31 208 34 Z" fill="#FF9AC0" />
+          </g>
+
+          <ellipse cx="130" cy="142" rx="92" ry="9" fill="#F8C8DC" opacity="0.55" />
+
+          <g class="bunny-left">
+            <ellipse cx="75" cy="44" rx="11" ry="26" transform="rotate(-10 75 44)" fill="url(#bunnyCream)" stroke="#F3AFC8" stroke-width="2.5" />
+            <ellipse cx="75" cy="46" rx="5.5" ry="17" transform="rotate(-10 75 46)" fill="#FFB8D2" />
+            <ellipse cx="102" cy="42" rx="11" ry="25" transform="rotate(8 102 42)" fill="url(#bunnyCream)" stroke="#F3AFC8" stroke-width="2.5" />
+            <ellipse cx="102" cy="44" rx="5.5" ry="16" transform="rotate(8 102 44)" fill="#FFB8D2" />
+            <ellipse cx="91" cy="116" rx="30" ry="25" fill="url(#bunnyCream)" stroke="#F3AFC8" stroke-width="2.5" />
+            <ellipse cx="90" cy="84" rx="33" ry="28" fill="url(#bunnyCream)" stroke="#F3AFC8" stroke-width="2.5" />
+            <g class="bunny-eyes">
+              <circle cx="79" cy="82" r="3.4" fill="#4A1C2F" />
+              <circle cx="78" cy="80.8" r="1.2" fill="#FFFFFF" />
+              <circle cx="102" cy="82" r="3.4" fill="#4A1C2F" />
+              <circle cx="101" cy="80.8" r="1.2" fill="#FFFFFF" />
+            </g>
+            <ellipse cx="71" cy="89" rx="6" ry="3.4" fill="#FF9BBF" opacity="0.65" />
+            <ellipse cx="109" cy="89" rx="6" ry="3.4" fill="#FF9BBF" opacity="0.65" />
+            <path d="M88 86 Q90.5 89 93 86" stroke="#D95786" stroke-width="2" stroke-linecap="round" />
+            <path d="M86 91 Q90.5 95 95 91" stroke="#4A1C2F" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <path d="M62 60 C55 56 54 66 62 64 C70 66 69 56 62 60 Z" fill="#FF6B9D" />
+            <circle cx="62" cy="62" r="2.5" fill="#FFE0EB" />
+          </g>
+
+          <g class="bunny-right">
+            <ellipse cx="158" cy="42" rx="11" ry="25" transform="rotate(-8 158 42)" fill="url(#bunnyPink)" stroke="#EB93B5" stroke-width="2.5" />
+            <ellipse cx="158" cy="44" rx="5.5" ry="16" transform="rotate(-8 158 44)" fill="#FFE6F0" />
+            <ellipse cx="185" cy="44" rx="11" ry="26" transform="rotate(10 185 44)" fill="url(#bunnyPink)" stroke="#EB93B5" stroke-width="2.5" />
+            <ellipse cx="185" cy="46" rx="5.5" ry="17" transform="rotate(10 185 46)" fill="#FFE6F0" />
+            <ellipse cx="169" cy="116" rx="30" ry="25" fill="url(#bunnyPink)" stroke="#EB93B5" stroke-width="2.5" />
+            <ellipse cx="170" cy="84" rx="33" ry="28" fill="url(#bunnyPink)" stroke="#EB93B5" stroke-width="2.5" />
+            <g class="bunny-eyes">
+              <path d="M154 83 Q158 78 162 83" stroke="#4A1C2F" stroke-width="2.5" stroke-linecap="round" fill="none" />
+              <path d="M177 83 Q181 78 185 83" stroke="#4A1C2F" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+            <ellipse cx="151" cy="89" rx="6" ry="3.4" fill="#FF77AA" opacity="0.55" />
+            <ellipse cx="189" cy="89" rx="6" ry="3.4" fill="#FF77AA" opacity="0.55" />
+            <path d="M167 86 Q169.5 89 172 86" stroke="#C93B71" stroke-width="2" stroke-linecap="round" />
+            <path d="M165 91 Q169.5 95 174 91" stroke="#4A1C2F" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          </g>
+
+          <g class="shared-letter">
+            <rect x="111" y="99" width="38" height="27" rx="5" fill="#FFFDF9" stroke="#EB7BA6" stroke-width="2.2" />
+            <path d="M112 101 L130 115 L148 101" stroke="#EB7BA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M130 111 C128 108 124 109 124 112 C124 115 130 119 130 119 C130 119 136 115 136 112 C136 109 132 108 130 111 Z" fill="url(#heartGrad)" />
+            <ellipse cx="110" cy="113" rx="7" ry="5.5" fill="#FFFDF9" stroke="#F3AFC8" stroke-width="2" />
+            <ellipse cx="150" cy="113" rx="7" ry="5.5" fill="#FFD6E7" stroke="#EB93B5" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-badges">
+        <span class="ribbon-tag" id="heroBadgeText">Happy Letter Day • Since 14 Oct</span>
+        <span class="date-tag" id="heroDateText">Together Since 14 October ♥</span>
+      </div>
+
+      <h1 class="hero-title">For You, <span id="heroHerName" class="script-highlight">Sweetie</span></h1>
+      <p class="hero-subtitle">
+        <strong id="heroCoupleLine">Aman ♥ Sweetie</strong> — 14 October se shuru hui ek pyari si love story, sirf tumhare liye.
+      </p>
+
+      <div class="milestone-strip">
+        <div class="milestone-chip">✨ First Met: <strong id="metDateText">14 October</strong></div>
+        <div class="milestone-chip">💌 From: <strong id="heroYourName">Aman</strong></div>
+        <div class="milestone-chip">💖 For: <strong id="heroHerChip">Sweetie</strong></div>
+      </div>
+
+      <button type="button" id="replayEnvelopeBtn" class="ghost-pill-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Replay Envelope</span>
+      </button>
+    </section>
+
+    <!-- Main Lined Stationery Love Letter -->
+    <section class="letter-card reveal-item" aria-label="Main love letter">
+      <div class="washi-tape tape-left" aria-hidden="true"></div>
+      <div class="washi-tape tape-right" aria-hidden="true"></div>
+      <div class="bookmark-ribbon" aria-hidden="true">♥</div>
+
+      <div class="stationery-inner">
+        <div class="letter-top-row">
+          <h2 id="letterGreeting" class="letter-greeting">Meri Pyari Sweetie,</h2>
+          <button type="button" id="skipTypingBtn" class="skip-typing-btn hidden">Read All ✨</button>
+        </div>
+
+        <div id="letterBody" class="letter-body"></div>
+
+        <div class="letter-footer">
+          <div class="signature-block">
+            <p id="letterClosing" class="letter-closing">Hamesha sirf tumhara,</p>
+            <p id="letterSignature" class="letter-signature">Aman</p>
+            <svg class="signature-flourish" viewBox="0 0 180 28" fill="none" aria-hidden="true">
+              <path
+                class="flourish-path"
+                d="M6 18 C42 6, 78 24, 118 13 C136 8, 152 17, 174 10"
+                stroke="#EC4885"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="ink-stamp" aria-hidden="true">
+            <span>14 OCT</span>
+            <small>AMAN ♥ SWEETIE</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sweetie's Cute Polaroid Gallery -->
+    <section class="gallery-section reveal-item" aria-label="Sweetie's cutest photos">
+      <div class="section-heading">
+        <span class="section-kicker">My Favorite Cutie Gallery</span>
+        <h2>Sweetie's Sweetest Moments 📸</h2>
+        <p>Har photo par tap karke bade frame mein dekho — har pic ekdum pyaari hai!</p>
+      </div>
+
+      <div id="polaroidGrid" class="polaroid-grid"></div>
+    </section>
+
+    <!-- 3 Interactive Mini-Notes -->
+    <section class="mini-notes-section reveal-item" aria-label="Little love notes tucked inside">
+      <div class="section-heading">
+        <span class="section-kicker">Tucked Inside The Envelope</span>
+        <h2>Little Notes For Whenever You Need One</h2>
+        <p>Tap any tiny envelope below to unfold a secret note</p>
+      </div>
+
+      <div id="miniNotesGrid" class="mini-notes-grid"></div>
+    </section>
+
+    <!-- Cutie Mini-Game: Catch Aman's Hearts! -->
+    <section class="game-section reveal-item" aria-label="Cute heart catcher game">
+      <div class="game-card">
+        <div class="section-heading">
+          <span class="section-kicker">Cutie Mini-Game 🎮</span>
+          <h2>Catch Aman's Flying Hearts!</h2>
+          <p>Mouse move karo ya finger drag karke <strong>100 Love Points</strong> catch karo &amp; secret note unlock karo!</p>
+        </div>
+
+        <div class="game-hud">
+          <div class="game-stat">
+            <span>Score:</span>
+            <strong id="gameScore">0</strong> / 100 💖
+          </div>
+          <div class="game-progress-track" aria-hidden="true">
+            <div id="gameProgressFill" class="game-progress-fill"></div>
+          </div>
+          <button type="button" id="gameStartBtn" class="pink-pill-btn game-start-btn">Start Game 🎮</button>
+        </div>
+
+        <div class="game-canvas-wrap">
+          <canvas id="loveGameCanvas" width="680" height="330"></canvas>
+          <div id="gameOverlayPrompt" class="game-overlay-prompt">
+            <p>Move mouse, drag finger, or use ◀ ▶ arrows to catch pink hearts &amp; letters!</p>
+          </div>
+        </div>
+
+        <div id="gameWinBanner" class="game-win-banner hidden">
+          <h3 id="gameWinTitle">Yay Sweetie! You Caught All My Love! 💖</h3>
+          <p id="gameWinMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Jar of Cute Reasons -->
+    <section class="jar-section reveal-item" aria-label="Jar of cute reasons Aman loves Sweetie">
+      <div class="jar-card">
+        <div class="jar-visual-col">
+          <button type="button" id="jarButton" class="jar-btn" aria-label="Tap the jar to pull out a cute reason">
+            <svg class="love-jar-svg" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
+                  <stop offset="50%" stop-color="#FFF0F6" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#FFDCEB" stop-opacity="0.75" />
+                </linearGradient>
+                <linearGradient id="jarLid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FF9CC2" />
+                  <stop offset="100%" stop-color="#EC5C92" />
+                </linearGradient>
+              </defs>
+
+              <ellipse cx="100" cy="216" rx="64" ry="8" fill="#F4B7CE" opacity="0.55" />
+              <rect x="38" y="54" width="124" height="156" rx="34" fill="url(#jarGlass)" stroke="#F2A4C2" stroke-width="3" />
+              <rect x="55" y="38" width="90" height="20" rx="6" fill="#FFF7FA" stroke="#F2A4C2" stroke-width="2.5" />
+              <rect x="49" y="20" width="102" height="22" rx="10" fill="url(#jarLid)" stroke="#D94179" stroke-width="2.5" />
+              <path d="M55 52 Q100 60 145 52" stroke="#FF6B9D" stroke-width="5" stroke-linecap="round" />
+              <path d="M100 56 C86 46 80 65 98 59 C116 65 110 46 100 56 Z" fill="#FF6B9D" />
+              <circle cx="100" cy="56" r="3.5" fill="#FFE6F0" />
+
+              <g class="jar-inner-hearts">
+                <path d="M72 178 C66 170 54 173 54 182 C54 191 72 200 72 200 C72 200 90 191 90 182 C90 173 78 170 72 178 Z" fill="#FF76A7" />
+                <path d="M124 180 C119 173 108 176 108 184 C108 192 124 200 124 200 C124 200 140 192 140 184 C140 176 129 173 124 180 Z" fill="#FF9DC3" />
+                <path d="M98 156 C92 148 80 151 80 160 C80 169 98 178 98 178 C98 178 116 169 116 160 C116 151 104 148 98 156 Z" fill="#EC4885" />
+                <path d="M68 134 C63 127 52 130 52 138 C52 146 68 154 68 154 C68 154 84 146 84 138 C84 130 73 127 68 134 Z" fill="#FFB8D4" />
+                <path d="M132 136 C127 129 116 132 116 140 C116 148 132 156 132 156 C132 156 148 148 148 140 C148 132 137 129 132 136 Z" fill="#FF6B9D" />
+                <path d="M100 112 C95 106 86 108 86 115 C86 122 100 129 100 129 C100 129 114 122 114 115 C114 108 105 106 100 112 Z" fill="#FF8AB7" />
+              </g>
+
+              <path d="M54 80 L54 176" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.65" />
+              <circle cx="54" cy="190" r="3" fill="#FFFFFF" opacity="0.7" />
+
+              <rect x="65" y="76" width="70" height="28" rx="8" fill="#FFFDF9" stroke="#F4ABC7" stroke-width="2" />
+              <text x="100" y="94" text-anchor="middle" fill="#B83265" font-size="11" font-weight="700" font-family="Quicksand, sans-serif">TAP ME ♥</text>
+            </svg>
+          </button>
+        </div>
+
+        <div class="jar-content-col">
+          <span class="section-kicker">Jar of Sweet Reasons</span>
+          <h2>Why Sweetie Is Aman's Favorite</h2>
+
+          <div id="jarNoteDisplay" class="jar-note-card">
+            <span id="jarReasonCounter" class="jar-counter">Reason 1 of 7</span>
+            <p id="jarReasonText" class="jar-reason-text"></p>
+          </div>
+
+          <button type="button" id="nextReasonBtn" class="pink-pill-btn">
+            <span>Pull Another Heart</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grand Finale: Will You Marry Me? + Runaway No Button -->
+    <section class="finale-section reveal-item" aria-label="Will you marry me proposal">
+      <div id="questionBox" class="finale-card">
+        <!-- Sparkling Ring SVG -->
+        <div class="ring-badge" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="48" r="44" fill="#FFE6F0" />
+            <!-- Sparkles -->
+            <path class="ring-sparkle" d="M24 24 L26 30 L32 32 L26 34 L24 40 L22 34 L16 32 L22 30 Z" fill="#FF6B9D" />
+            <path class="ring-sparkle" d="M72 20 L73.5 25 L78.5 26.5 L73.5 28 L72 33 L70.5 28 L65.5 26.5 L70.5 25 Z" fill="#EC4885" />
+            <!-- Ring Band -->
+            <circle cx="48" cy="57" r="20" stroke="#F4A261" stroke-width="5.5" />
+            <circle cx="48" cy="57" r="20" stroke="#FFD699" stroke-width="2" />
+            <!-- Diamond -->
+            <polygon points="48,18 60,28 55,38 41,38 36,28" fill="#FFF8FC" stroke="#EC4885" stroke-width="2.2" stroke-linejoin="round" />
+            <polyline points="36,28 60,28" stroke="#F9A8D4" stroke-width="1.8" />
+            <polyline points="41,38 48,28 55,38" stroke="#F9A8D4" stroke-width="1.8" />
+          </svg>
+        </div>
+
+        <span class="section-kicker">One Lifetime Question • Since 14 October</span>
+        <h2 id="finaleQuestion" class="finale-question">Sweetie, Will You Marry Me? 💍</h2>
+        <p id="finaleSubtext" class="finale-subtext">
+          14 October se shuru hui hamari kahani ko main poori zindagi ka naam dena chahta hoon. Kya tum hamesha ke liye meri banogi?
+        </p>
+
+        <p id="teaseMessage" class="tease-message" aria-live="polite"></p>
+
+        <!-- Runaway Arena -->
+        <div id="proposalArena" class="proposal-arena">
+          <button type="button" id="yesBtn" class="yes-btn">Yes, I Will! 💍💖</button>
+          <button type="button" id="noBtn" class="no-btn" tabindex="-1">No 🙈</button>
+        </div>
+      </div>
+
+      <!-- Celebration & Forever Certificate -->
+      <div id="celebrationBox" class="celebration-card hidden" aria-hidden="true">
+        <div class="celebration-ribbon">💍 SHE SAID YES • FOREVER BEGINS 💍</div>
+        <div class="celebration-avatar-wrap">
+          <img src="photos/sweetie-4.jpg" alt="Sweetie smiling" class="celebration-avatar" />
+        </div>
+        <h2 id="celebrationTitle" class="celebration-title">She Said YES! Forever Aman &amp; Sweetie!</h2>
+        <p id="celebrationMessage" class="celebration-message"></p>
+
+        <div class="coupon-ticket">
+          <div class="coupon-left">
+            <span class="coupon-tag">SINCE 14 OCTOBER • FOREVER</span>
+            <p class="coupon-names">
+              Bride-to-Be: <strong id="couponHerName">Sweetie</strong><br />
+              Forever Yours: <strong id="couponYourName">Aman</strong>
+            </p>
+          </div>
+          <div class="coupon-divider" aria-hidden="true"></div>
+          <div class="coupon-right">
+            <span class="coupon-code-label">PROMISE CODE</span>
+            <strong id="couponCode" class="coupon-code">AMAN-LOVES-SWEETIE-14OCT</strong>
+          </div>
+        </div>
+
+        <button type="button" id="moreHeartsBtn" class="pink-pill-btn">
+          <span>Shower More Hearts &amp; Rings 💍✨</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="letter-page-footer">
+      <p>Made with endless love by Aman for Sweetie • Since 14 October ♥</p>
+    </footer>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photoLightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox-card">
+      <button type="button" id="closeLightboxBtn" class="lightbox-close" aria-label="Close photo">✕</button>
+      <img id="lightboxImg" src="" alt="Sweetie" class="lightbox-img" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div id="customizeModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Personalize Your Letter 💌</h2>
+          <p>Change names, write your own message, and copy a ready-to-send gift link!</p>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close customize modal">✕</button>
+      </div>
+
+      <form id="customizeForm" class="modal-form">
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Her Cute Name</span>
+            <input type="text" id="inputHerName" placeholder="Sweetie" required />
+          </label>
+          <label class="field">
+            <span>Your Name</span>
+            <input type="text" id="inputYourName" placeholder="Aman" required />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Special Met Date</span>
+            <input type="text" id="inputMetDate" placeholder="14 October" />
+          </label>
+          <label class="field">
+            <span>Top Badge Text</span>
+            <input type="text" id="inputBadgeText" placeholder="Happy Letter Day • Since 14 Oct" />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Letter Greeting</span>
+            <input type="text" id="inputGreeting" placeholder="Meri Pyari Sweetie," />
+          </label>
+          <label class="field">
+            <span>Letter Closing</span>
+            <input type="text" id="inputClosing" placeholder="Hamesha sirf tumhara," />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Your Love Letter (separate paragraphs with a blank line)</span>
+          <textarea id="inputParagraphs" rows="5" placeholder="Write your heart out..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>Jar of Cute Reasons (one reason per line)</span>
+          <textarea id="inputReasons" rows="4" placeholder="One cute reason per line..."></textarea>
+        </label>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Proposal Question</span>
+            <input type="text" id="inputFinaleQuestion" />
+          </label>
+          <label class="field">
+            <span>Proposal Subtext</span>
+            <input type="text" id="inputFinaleSubtext" />
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="resetDefaultBtn" class="modal-btn modal-btn-ghost">Reset Default</button>
+          <div class="modal-actions-right">
+            <button type="button" id="copyGiftLinkBtn" class="modal-btn modal-btn-soft">Copy Gift Link 🔗</button>
+            <button type="submit" class="modal-btn modal-btn-primary">Save &amp; Preview ♥</button>
+          </div>
+        </div>
+        <p id="modalStatusMsg" class="modal-status-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
